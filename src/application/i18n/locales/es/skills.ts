@@ -1,0 +1,15 @@
+export default {
+	title: 'Habilidades',
+	vue: 'Vue',
+	hexagonalArchitecture: 'Architectura Hexagonal',
+	microfrontends: 'Microfrontales',
+	git: 'Git',
+	typescript: 'Typescript',
+	javascript: 'Javascript',
+	html: 'HTML',
+	css: 'CSS',
+	sass: 'Sass',
+	pug: 'Pug',
+	leadership: 'Liderazgo',
+	teamwork: 'Trabajo en equipo',
+}
