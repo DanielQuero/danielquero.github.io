@@ -1,4 +1,5 @@
 <template lang="pug">
+language-selector
 main
   RouterView
 footer
@@ -15,8 +16,13 @@ footer
 
 <script lang="ts">
 import { Component, Vue } from 'vue-facing-decorator'
+import LanguageSelector from '@/ui/components/langSelector/LangSelector.vue'
 
-@Component
+@Component({
+	components: {
+    LanguageSelector
+  },
+})
 export default class App extends Vue {
   year = (new Date()).getFullYear()
 }

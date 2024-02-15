@@ -5,7 +5,7 @@ section.container(
     :visible="{ opacity: 1, y: 0, transition: { delay: 200, duration: 500 } }"
     style="margin-top: 0px; margin-bottom: 100px; font-size: 18px;"
   )
-  h1.section-title.primary-color Skills
+  h1.section-title.primary-color {{ $t('skills.title') }}
 
   .skills-box
     .skill(v-for="(skill, index) in skills" :key="index")
@@ -17,23 +17,26 @@ section.container(
 
 <script lang="ts">
 import { Component, Vue } from 'vue-facing-decorator'
+import { i18n } from '@/application/i18n/index'
 
 @Component
 export default class Skills extends Vue {
-  skills = [
-    { title: 'Vue', icon: '/images/skills/vue.svg' },
-    { title: 'Hexagonal Architecture', icon: '/images/skills/hex_architecture.svg' },
-    { title: 'Microfrontends', icon: '/images/skills/single-spa.svg', smallerIcon: true },
-    { title: 'Git', icon: '/images/skills/git.svg' },
-    { title: 'Typescript', icon: '/images/skills/typescript.svg' },
-    { title: 'Javascript', icon: '/images/skills/javascript.svg' },
-    { title: 'HTML', icon: '/images/skills/html.svg' },
-    { title: 'CSS', icon: '/images/skills/css.svg' },
-    { title: 'Sass', icon: '/images/skills/sass.svg' },
-    { title: 'Pug', icon: '/images/skills/pug.svg' },
-    { title: 'Leadership', icon: '/images/skills/leadership.svg' },
-    { title: 'Teamwork', icon: '/images/skills/teamwork.svg' },
-  ]
+  get skills() {
+    return [
+      { title: i18n.global.t('skills.vue'), icon: '/images/skills/vue.svg' },
+      { title: i18n.global.t('skills.hexagonalArchitecture'), icon: '/images/skills/hex_architecture.svg' },
+      { title: i18n.global.t('skills.microfrontends'), icon: '/images/skills/single-spa.svg', smallerIcon: true },
+      { title: i18n.global.t('skills.git'), icon: '/images/skills/git.svg' },
+      { title: i18n.global.t('skills.typescript'), icon: '/images/skills/typescript.svg' },
+      { title: i18n.global.t('skills.javascript'), icon: '/images/skills/javascript.svg' },
+      { title: i18n.global.t('skills.html'), icon: '/images/skills/html.svg' },
+      { title: i18n.global.t('skills.css'), icon: '/images/skills/css.svg' },
+      { title: i18n.global.t('skills.sass'), icon: '/images/skills/sass.svg' },
+      { title: i18n.global.t('skills.pug'), icon: '/images/skills/pug.svg' },
+      { title: i18n.global.t('skills.leadership'), icon: '/images/skills/leadership.svg' },
+      { title: i18n.global.t('skills.teamwork'), icon: '/images/skills/teamwork.svg' },
+    ]
+  }
 }
 </script>
 

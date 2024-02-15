@@ -1,29 +1,28 @@
 <template lang="pug">
-//- wave-section
 section.container(
   v-motion
   :initial="{ opacity: 0, y: 50, transition: { delay: 200, duration: 500 } }"
   :visible="{ opacity: 1, y: 0, transition: { delay: 200, duration: 500 } }"
   style="margin-top: 30px; margin-bottom: 80px; font-size: 18px;"
 )
-  h1.section-title About me
+  h1.section-title {{ $t('aboutMe.title') }}
 
   .about-me
     .text
-      p Front-End Developer with over 5 years of experience. I am deeply passionate about staying at the forefront of the latest trends and techniques in my field. My extensive knowledge of Javascript, particularly in Vue JS, has allowed me to take on a diverse range of projects, from simple landing pages to complex applications with hexagonal architecture.
-      p I am committed to delivering high-quality results and enjoy collaborating with others to solve challenging problems. In addition to my strong leadership skills, I possess a proactive approach to problem-solving and continuously strive to improve my skills.
+      div(v-html="$t('aboutMe.myDescription')")
       p
-        | Click on the image to check out my CV and feel free to&nbsp;
-        a(@click="scrollToEndOfPage") contact me
+        | {{ $t('aboutMe.contactPhrase') }}
+        a(@click="scrollToEndOfPage") {{ $t('aboutMe.contactMe') }}
         | .
     .cv
-      a(class="link-to-cv" target="_blanc" href="/files/Daniel Quero CV (EN).pdf")
-        img(:src="`/images/cv/DQ_cv_en.jpg`")
+      a(class="link-to-cv" target="_blanc" :href="`/files/Daniel Quero CV (${capitalCurrentLanguage}).pdf`")
+        img(:src="`/images/cv/DQ_cv_${currentLanguage}.jpg`")
 </template>
 
 <script lang="ts">
 import { Component, Vue } from 'vue-facing-decorator'
 import WaveSection from '@/ui/components/waveSection/WaveSection.vue'
+import { i18n } from '@/application/i18n/index'
 
 @Component({
   components: {
@@ -36,6 +35,14 @@ export default class AboutMe extends Vue {
       top: document.body.scrollHeight,
       behavior: 'smooth',
     })
+  }
+
+  get currentLanguage() {
+    return i18n.global.locale.value
+  }
+
+  get capitalCurrentLanguage() {
+    return i18n.global.locale.value.toUpperCase()
   }
 }
 </script>

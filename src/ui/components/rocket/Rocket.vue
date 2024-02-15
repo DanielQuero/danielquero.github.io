@@ -45,7 +45,9 @@ export default class Rocket extends Vue {
 }
 </script>
 
-<style scoped lang="sass">
+<style lang="sass" scoped>
+@import '@/ui/assets/styles/_breakpoints.sass'
+
 #rocket
   position: fixed
   bottom: 50px
@@ -82,4 +84,10 @@ export default class Rocket extends Vue {
     i
       background-position: 50% 100%
       transform: scale(1.4, 3.2)
+
+
+@media (max-width: $tablet-breakpoint)
+  #rocket
+    bottom: 75px
+    right: 15px
 </style>
