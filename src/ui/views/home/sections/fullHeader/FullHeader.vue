@@ -10,10 +10,7 @@ wave-section(:showTopSvg="false" bottomSvg="complex" bottomSvgId="about-me")
           h1
             span Daniel&nbsp
             span Quero
-          h2.secondary-font-color
-            span Front
-            span.secondary-font-color -end&nbsp
-            span Developer
+          h2.secondary-font-color {{ $t('aboutMe.frontendDev') }}
       .see-more(@click="pageDown")
         svg.bounce.see-more-icon(aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24")
           path(d="M19.5 8.25l-7.5 7.5-7.5-7.5" stroke-linecap="round" stroke-linejoin="round")
@@ -75,7 +72,7 @@ export default class FullHeader extends Vue {
           opacity: 0.9
           margin: 0px
         h2
-          font-size: 5.8vmin
+          font-size: 5.3vmin
     .see-more
       color: #FFF
       cursor: pointer
