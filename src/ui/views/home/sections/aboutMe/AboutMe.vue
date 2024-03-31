@@ -16,7 +16,7 @@ section.container(
         | .
     .cv
       a(class="link-to-cv" target="_blanc" :href="`/files/Daniel Quero CV (${capitalCurrentLanguage}).pdf`")
-        img(:src="`/images/cv/DQ_cv_${currentLanguage}.jpg`")
+        img(:src="`/images/cv/DQ_cv_${currentLanguage}.webp`")
 </template>
 
 <script lang="ts">
