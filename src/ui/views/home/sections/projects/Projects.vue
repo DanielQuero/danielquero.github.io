@@ -102,7 +102,8 @@ export default class Projects extends Vue {
           fill: var(--text-color-altered)
           transition: .3s
           &:hover
-            fill: #000
+            fill: #AAA
+            transform: scale(1.3)
 
 @media (max-width: $mobile-breakpoint)
   .projects-list
