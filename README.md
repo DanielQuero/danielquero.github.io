@@ -1,6 +1,6 @@
 # Portfolio
 
-A showcase of my latest projects, built with Vue 3, Vite, and TypeScript. Enhanced with Pug and Sass for cleaner code and sleek design.
+A showcase of my latest projects, built with Vue 3, Vite, and TypeScript. Enhanced with Pug and Sass for cleaner code and sleek design, it's a modernized version of my old portfolio.
 
 
 ## Demo
