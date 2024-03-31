@@ -8,7 +8,7 @@ wave-section
   )
     h1.section-title {{ $t('projects.title') }}
     .projects-list
-      .project-card(v-for="project in projects")
+      .project-card(v-for="project in projects.reverse()")
         .image-box
           img(:src="`/images/projects/${project.image}`")
         .info-box
