@@ -8,7 +8,7 @@ wave-section
   )
     h1.section-title {{ $t('projects.title') }}
     .projects-list
-      .project-card(v-for="project in projects")
+      .project-card(v-for="project in projects.reverse()")
         .image-box
           img(:src="`/images/projects/${project.image}`")
         .info-box
@@ -40,21 +40,21 @@ export default class Projects extends Vue {
       {
         title: i18n.global.t('projects.portfolio.title'),
         description: i18n.global.t('projects.portfolio.description'),
-        image: 'portfolio_desktop.png',
+        image: 'portfolio_desktop.webp',
         demoUrl: 'https://danielquero.github.io/',
         codeSource: 'https://github.com/DanielQuero/danielquero.github.io',
       },
       {
         title: i18n.global.t('projects.movieShowtimes.title'),
         description: i18n.global.t('projects.movieShowtimes.description'),
-        image: 'movie-showtimes_desktop.png',
+        image: 'movie-showtimes_desktop.webp',
         demoUrl: 'https://danielquero.github.io/movie-showtimes',
         codeSource: 'https://github.com/DanielQuero/movie-showtimes',
       },
       {
         title: i18n.global.t('projects.guessThePokemon.title'),
         description: i18n.global.t('projects.guessThePokemon.description'),
-        image: 'guess-the-pokemon_desktop.png',
+        image: 'guess-the-pokemon_desktop.webp',
         demoUrl: 'https://danielquero.github.io/guess-the-pokemon',
         codeSource: 'https://github.com/DanielQuero/guess-the-pokemon',
       },
@@ -102,7 +102,8 @@ export default class Projects extends Vue {
           fill: var(--text-color-altered)
           transition: .3s
           &:hover
-            fill: #000
+            fill: #AAA
+            transform: scale(1.3)
 
 @media (max-width: $mobile-breakpoint)
   .projects-list
