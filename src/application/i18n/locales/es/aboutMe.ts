@@ -1,9 +1,8 @@
 export default {
 	title: 'Sobre mí',
-	frontendDev: 'Desarrollador Front-end',
+	frontendDev: 'Líder Técnico Front-end',
 	myDescription: `<p>
-    Más de 5 años de experiencia en el desarrollo de software, especializado en desarrollo front-end siguiendo los principios de la arquitectura hexagonal.
-    Proactivo, resolutivo y comprometido con la creación y mantenimiento de código limpio y estructurado.
+    Más de {years} años de experiencia en el desarrollo de software, desempeñándome actualmente como Technical Lead Front-end. Estoy profundamente enfocado en la arquitectura hexagonal, la optimización de procesos y la integración de IA como una herramienta clave para el desarrollo de software moderno. Proactivo, resolutivo y comprometido con la creación y mantenimiento de código limpio y estructurado.
   </p>
   <p>
   He tenido la suerte de trabajar en proyectos interesantes y con grandes profesionales que han contribuido significativamente a mi crecimiento y perfeccionamiento como desarrollador.

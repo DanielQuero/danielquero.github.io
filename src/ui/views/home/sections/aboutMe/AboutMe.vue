@@ -9,7 +9,7 @@ section.container(
 
   .about-me
     .text
-      div(v-html="$t('aboutMe.myDescription')")
+      div(v-html="$t('aboutMe.myDescription', { years: yearsOfExperience })")
       p
         | {{ $t('aboutMe.contactPhrase') }}
         a(@click="scrollToEndOfPage") {{ $t('aboutMe.contactMe') }}
@@ -19,32 +19,32 @@ section.container(
         img(:src="`/images/cv/DQ_cv_${currentLanguage}.webp`")
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-facing-decorator'
-import WaveSection from '@/ui/components/waveSection/WaveSection.vue'
-import { i18n } from '@/application/i18n/index'
+<script lang="ts" setup>
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 
-@Component({
-  components: {
-    WaveSection,
-  },
-})
-export default class AboutMe extends Vue {
-  scrollToEndOfPage() {
-    window.scrollTo({
-      top: document.body.scrollHeight,
-      behavior: 'smooth',
-    })
-  }
+const { locale } = useI18n()
 
-  get currentLanguage() {
-    return i18n.global.locale.value
-  }
-
-  get capitalCurrentLanguage() {
-    return i18n.global.locale.value.toUpperCase()
-  }
+const scrollToEndOfPage = () => {
+  window.scrollTo({
+    top: document.body.scrollHeight,
+    behavior: 'smooth',
+  })
 }
+
+const yearsOfExperience = computed(() => {
+  const start = new Date('2017-09-01')
+  const now = new Date()
+  let years = now.getFullYear() - start.getFullYear()
+  const monthDiff = now.getMonth() - start.getMonth()
+  if (monthDiff < 0 || (monthDiff === 0 && now.getDate() < start.getDate())) {
+    years--
+  }
+  return years
+})
+
+const currentLanguage = computed(() => locale.value)
+const capitalCurrentLanguage = computed(() => locale.value.toUpperCase())
 </script>
 
 <style lang="sass" scoped>

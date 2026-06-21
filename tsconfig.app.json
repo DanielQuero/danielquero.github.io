@@ -4,8 +4,6 @@
   "exclude": ["src/**/__tests__/*"],
   "compilerOptions": {
     "moduleResolution":"node",
-    "experimentalDecorators": true,
-    "emitDecoratorMetadata": true,
     "composite": true,
     "baseUrl": ".",
     "paths": {
