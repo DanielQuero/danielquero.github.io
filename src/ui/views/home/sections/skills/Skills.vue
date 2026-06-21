@@ -15,29 +15,26 @@ section.container(
       .title {{ skill.title }}
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-facing-decorator'
-import { i18n } from '@/application/i18n/index'
+<script lang="ts" setup>
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 
-@Component
-export default class Skills extends Vue {
-  get skills() {
-    return [
-      { title: i18n.global.t('skills.vue'), icon: '/images/skills/vue.svg' },
-      { title: i18n.global.t('skills.hexagonalArchitecture'), icon: '/images/skills/hex_architecture.svg' },
-      { title: i18n.global.t('skills.microfrontends'), icon: '/images/skills/single-spa.svg', smallerIcon: true },
-      { title: i18n.global.t('skills.git'), icon: '/images/skills/git.svg' },
-      { title: i18n.global.t('skills.typescript'), icon: '/images/skills/typescript.svg' },
-      { title: i18n.global.t('skills.javascript'), icon: '/images/skills/javascript.svg' },
-      { title: i18n.global.t('skills.html'), icon: '/images/skills/html.svg' },
-      { title: i18n.global.t('skills.css'), icon: '/images/skills/css.svg' },
-      { title: i18n.global.t('skills.sass'), icon: '/images/skills/sass.svg' },
-      { title: i18n.global.t('skills.pug'), icon: '/images/skills/pug.svg' },
-      { title: i18n.global.t('skills.leadership'), icon: '/images/skills/leadership.svg' },
-      { title: i18n.global.t('skills.teamwork'), icon: '/images/skills/teamwork.svg' },
-    ]
-  }
-}
+const { t } = useI18n()
+
+const skills = computed(() => [
+  { title: t('skills.vue'), icon: '/images/skills/vue.svg' },
+  { title: t('skills.hexagonalArchitecture'), icon: '/images/skills/hex_architecture.svg' },
+  { title: t('skills.microfrontends'), icon: '/images/skills/single-spa.svg', smallerIcon: true },
+  { title: t('skills.git'), icon: '/images/skills/git.svg' },
+  { title: t('skills.typescript'), icon: '/images/skills/typescript.svg' },
+  { title: t('skills.javascript'), icon: '/images/skills/javascript.svg' },
+  { title: t('skills.html'), icon: '/images/skills/html.svg' },
+  { title: t('skills.css'), icon: '/images/skills/css.svg' },
+  { title: t('skills.sass'), icon: '/images/skills/sass.svg' },
+  { title: t('skills.pug'), icon: '/images/skills/pug.svg' },
+  { title: t('skills.leadership'), icon: '/images/skills/leadership.svg' },
+  { title: t('skills.teamwork'), icon: '/images/skills/teamwork.svg' },
+])
 </script>
 
 <style lang="sass" scoped>

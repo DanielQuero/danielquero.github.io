@@ -6,43 +6,48 @@ a#rocket(
   i(:class="{ 'animated-rocket': isRocketLaunched }")
 </template>
 
-<script lang="ts">
-import { Vue, Component } from 'vue-facing-decorator'
+<script lang="ts" setup>
+import { ref, onMounted, onUnmounted } from 'vue'
 
-@Component
-export default class Rocket extends Vue {
-  isRocketLaunched = false
-  isRocketVisible = false
+const isRocketLaunched = ref(false)
+const isRocketVisible = ref(false)
 
-  mounted() {
-    window.addEventListener('scroll', this.handleScroll)
-  }
-  handleScroll() {
-    if (window.pageYOffset < window.innerHeight / 5) {
-      this.hideRocket()
-    } else {
-      this.showRocket()
-    }
-  }
-  hideRocket() {
-    this.isRocketVisible = false
-  }
-  showRocket() {
-    this.isRocketVisible = true
-  }
-  scrollToTop() {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    })
-
-    this.isRocketLaunched = true
-    setTimeout(() => {
-      this.isRocketLaunched = false
-      this.isRocketVisible = false
-    }, 800)
+const handleScroll = () => {
+  if (window.pageYOffset < window.innerHeight / 5) {
+    hideRocket()
+  } else {
+    showRocket()
   }
 }
+
+const hideRocket = () => {
+  isRocketVisible.value = false
+}
+
+const showRocket = () => {
+  isRocketVisible.value = true
+}
+
+const scrollToTop = () => {
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth',
+  })
+
+  isRocketLaunched.value = true
+  setTimeout(() => {
+    isRocketLaunched.value = false
+    isRocketVisible.value = false
+  }, 800)
+}
+
+onMounted(() => {
+  window.addEventListener('scroll', handleScroll)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', handleScroll)
+})
 </script>
 
 <style lang="sass" scoped>

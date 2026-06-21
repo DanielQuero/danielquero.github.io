@@ -1,4 +1,3 @@
-import 'reflect-metadata'
 import './ui/assets/styles/main.sass'
 
 import { i18n } from './application/i18n/index'

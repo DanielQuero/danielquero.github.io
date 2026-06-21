@@ -8,7 +8,7 @@ wave-section
   )
     h1.section-title {{ $t('projects.title') }}
     .projects-list
-      .project-card(v-for="project in projects.reverse()")
+      .project-card(v-for="project in projects")
         .image-box
           img(:src="`/images/projects/${project.image}`")
         .info-box
@@ -24,43 +24,36 @@ wave-section
           a.fake-button(:href="project.demoUrl" target="_blank") {{ $t('projects.demo') }}
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-facing-decorator'
+<script lang="ts" setup>
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import WaveSection from '@/ui/components/waveSection/WaveSection.vue'
-import { i18n } from '@/application/i18n/index'
 
-@Component({
-  components: {
-    WaveSection,
+const { t } = useI18n()
+
+const projects = computed(() => [
+  {
+    title: t('projects.portfolio.title'),
+    description: t('projects.portfolio.description'),
+    image: 'portfolio_desktop.webp',
+    demoUrl: 'https://danielquero.github.io/',
+    codeSource: 'https://github.com/DanielQuero/danielquero.github.io',
   },
-})
-export default class Projects extends Vue {
-  get projects() {
-    return [
-      {
-        title: i18n.global.t('projects.portfolio.title'),
-        description: i18n.global.t('projects.portfolio.description'),
-        image: 'portfolio_desktop.webp',
-        demoUrl: 'https://danielquero.github.io/',
-        codeSource: 'https://github.com/DanielQuero/danielquero.github.io',
-      },
-      {
-        title: i18n.global.t('projects.movieShowtimes.title'),
-        description: i18n.global.t('projects.movieShowtimes.description'),
-        image: 'movie-showtimes_desktop.webp',
-        demoUrl: 'https://danielquero.github.io/movie-showtimes',
-        codeSource: 'https://github.com/DanielQuero/movie-showtimes',
-      },
-      {
-        title: i18n.global.t('projects.guessThePokemon.title'),
-        description: i18n.global.t('projects.guessThePokemon.description'),
-        image: 'guess-the-pokemon_desktop.webp',
-        demoUrl: 'https://danielquero.github.io/guess-the-pokemon',
-        codeSource: 'https://github.com/DanielQuero/guess-the-pokemon',
-      },
-    ]
-  }
-}
+  {
+    title: t('projects.movieShowtimes.title'),
+    description: t('projects.movieShowtimes.description'),
+    image: 'movie-showtimes_desktop.webp',
+    demoUrl: 'https://danielquero.github.io/movie-showtimes',
+    codeSource: 'https://github.com/DanielQuero/movie-showtimes',
+  },
+  {
+    title: t('projects.guessThePokemon.title'),
+    description: t('projects.guessThePokemon.description'),
+    image: 'guess-the-pokemon_desktop.webp',
+    demoUrl: 'https://danielquero.github.io/guess-the-pokemon',
+    codeSource: 'https://github.com/DanielQuero/guess-the-pokemon',
+  },
+].reverse())
 </script>
 
 <style lang="sass" scoped>

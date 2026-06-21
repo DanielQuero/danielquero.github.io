@@ -4,21 +4,18 @@
     img(:class="{selected: selectedLang == lang.code}" :src="lang.flagSrc" :alt="`${lang.name} Flag`")
 </template>
 
-<script lang="ts">
-import { Vue, Component } from 'vue-facing-decorator'
-import { i18n } from '@/application/i18n/index'
+<script lang="ts" setup>
+import { useI18n } from 'vue-i18n'
 
-@Component
-export default class LanguageSelector extends Vue {
-  selectedLang = i18n.global.locale
-  languages = [
-    { code: 'es', name: 'Spain', flagSrc: '/images/flags/spain-circle.svg' },
-    { code: 'en', name: 'UK', flagSrc: '/images/flags/uk-circle.svg' }
-  ]
+const { locale: selectedLang } = useI18n()
 
-  changeSelectedLang(langCode: string) {
-    i18n.global.locale.value = langCode
-  }
+const languages = [
+  { code: 'es', name: 'Spain', flagSrc: '/images/flags/spain-circle.svg' },
+  { code: 'en', name: 'UK', flagSrc: '/images/flags/uk-circle.svg' }
+]
+
+const changeSelectedLang = (langCode: string) => {
+  selectedLang.value = langCode
 }
 </script>
 

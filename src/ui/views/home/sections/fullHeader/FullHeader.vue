@@ -16,24 +16,15 @@ wave-section(:showTopSvg="false" bottomSvg="complex" bottomSvgId="about-me")
           path(d="M19.5 8.25l-7.5 7.5-7.5-7.5" stroke-linecap="round" stroke-linejoin="round")
 </template>
 
-<script lang="ts">
-import { Vue, Component } from 'vue-facing-decorator'
+<script lang="ts" setup>
 import ParticlesCanvas from './particlesBackground/ParticlesCanvas.vue'
 import WaveSection from '@/ui/components/waveSection/WaveSection.vue'
 
-@Component({
-  components: {
-    WaveSection,
-    ParticlesCanvas,
-  }
-})
-export default class FullHeader extends Vue {
-  pageDown() {
-    window.scrollTo({
-      top: window.innerHeight,
-      behavior: 'smooth',
-    })
-  }
+const pageDown = () => {
+  window.scrollTo({
+    top: window.innerHeight,
+    behavior: 'smooth',
+  })
 }
 </script>
 

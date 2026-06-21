@@ -17,31 +17,19 @@ wave-section(:showBottomSvg="false" topSvgId="contact-me")
       ) {{ $t('contact.send') }}
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-facing-decorator'
+<script lang="ts" setup>
+import { reactive, computed } from 'vue'
 import WaveSection from '@/ui/components/waveSection/WaveSection.vue'
-import { i18n } from '@/application/i18n/index'
 
-@Component({
-  components: {
-    WaveSection,
-  },
+const emailContent = reactive({
+  name: '',
+  contactMail: '',
+  message: '',
 })
-export default class MovieDetailView extends Vue {
-  emailContent = {
-    name: '',
-    contactMail: '',
-    message: '',
-  }
 
-  get mailSubject() {
-    return 'Contacted from danielquero.github.io (' + this.emailContent.name + ' - ' + this.emailContent.contactMail + ')'
-    return i18n.global.t('contactMessage', {
-      name: this.emailContent.name,
-      email: this.emailContent.contactMail
-    });
-  }
-}
+const mailSubject = computed(() => {
+  return 'Contacted from danielquero.github.io (' + emailContent.name + ' - ' + emailContent.contactMail + ')'
+})
 </script>
 
 <style lang="sass" scoped>

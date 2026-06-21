@@ -2,86 +2,87 @@
 canvas(ref="canvas")
 </template>
 
-<script lang="ts">
-import { Vue, Component, Ref } from 'vue-facing-decorator'
+<script lang="ts" setup>
+import { ref, onMounted, onUnmounted } from 'vue'
 import Particle from '@/application/utils/Particle'
 
-@Component
-export default class ParticlesCanvas extends Vue {
-  @Ref('canvas') canvasRef!: HTMLCanvasElement
+const canvas = ref<HTMLCanvasElement | null>(null)
+let canvasContext: CanvasRenderingContext2D | null = null
+const particles: Particle[] = []
+const numberOfParticles = parseInt((window.innerWidth * window.innerHeight / 25000).toString()) + 10
+let animationFrameId: number | null = null
 
-  private canvasContext!: CanvasRenderingContext2D | null
-  private particles: Particle[] = []
-  numberOfParticles = parseInt((window.innerWidth * window.innerHeight / 25000).toString()) + 10
-
-  mounted() {
-    this.canvasContext = this.canvasRef.getContext('2d')
-
-    this.setupCanvas()
-    this.setupParticles()
-
-    this.loop()
+const setupCanvas = () => {
+  if (canvasContext) {
+    canvasContext.canvas.width = window.innerWidth
+    canvasContext.canvas.height = window.innerHeight
   }
+}
 
-  private setupCanvas() {
-    if (this.canvasContext) {
-      this.canvasContext.canvas.width = window.innerWidth
-      this.canvasContext.canvas.height = window.innerHeight
-    }
+const setupParticles = () => {
+  for (let i = 0; i < numberOfParticles; i++) {
+    particles.push(new Particle())
   }
+}
 
-  private setupParticles() {
-    for (let i = 0; i < this.numberOfParticles; i++) {
-      this.particles.push(new Particle())
-    }
+const loop = () => {
+  clearCanvas()
+  updateParticles()
+  renderParticles()
+  animationFrameId = requestAnimationFrame(loop)
+}
+
+const clearCanvas = () => {
+  if (canvasContext && canvas.value) {
+    canvasContext.clearRect(0, 0, canvas.value.width, canvas.value.height)
   }
+}
 
-  private loop() {
-    this.clearCanvas()
-
-    this.updateParticles()
-    this.renderParticles()
-
-    requestAnimationFrame(this.loop)
+const updateParticles = () => {
+  for (const particle of particles) {
+    particle.update()
   }
+}
 
-  private clearCanvas() {
-    if (this.canvasContext) {
-      this.canvasContext.clearRect(0, 0, this.canvasRef.width, this.canvasRef.height)
-    }
-  }
-
-  private updateParticles() {
-    for (const particle of this.particles) {
-      particle.update()
-    }
-  }
-
-  private renderParticles() {
-    if (this.canvasContext) {
-      for (const particle of this.particles) {
-        particle.draw(this.canvasContext)
-        this.linkPoints(particle, this.particles)
-      }
-    }
-  }
-
-  private linkPoints(point1: Particle, hubs: Particle[]) {
-    for (const hub of hubs) {
-      const distance = Math.sqrt(Math.pow(hub.x - point1.x, 2) + Math.pow(hub.y - point1.y, 2))
-      const opacity = 1 - distance / 200
-      if (opacity > 0) {
-        this.canvasContext!.lineWidth = 0.5
-        this.canvasContext!.strokeStyle = `rgba(140, 140, 140, ${opacity})`
-        this.canvasContext!.beginPath()
-        this.canvasContext!.moveTo(point1.x, point1.y)
-        this.canvasContext!.lineTo(hub.x, hub.y)
-        this.canvasContext!.closePath()
-        this.canvasContext!.stroke()
-      }
+const renderParticles = () => {
+  if (canvasContext) {
+    for (const particle of particles) {
+      particle.draw(canvasContext)
+      linkPoints(particle, particles)
     }
   }
 }
+
+const linkPoints = (point1: Particle, hubs: Particle[]) => {
+  for (const hub of hubs) {
+    const distance = Math.sqrt(Math.pow(hub.x - point1.x, 2) + Math.pow(hub.y - point1.y, 2))
+    const opacity = 1 - distance / 200
+    if (opacity > 0) {
+      canvasContext!.lineWidth = 0.5
+      canvasContext!.strokeStyle = `rgba(140, 140, 140, ${opacity})`
+      canvasContext!.beginPath()
+      canvasContext!.moveTo(point1.x, point1.y)
+      canvasContext!.lineTo(hub.x, hub.y)
+      canvasContext!.closePath()
+      canvasContext!.stroke()
+    }
+  }
+}
+
+onMounted(() => {
+  if (canvas.value) {
+    canvasContext = canvas.value.getContext('2d')
+    setupCanvas()
+    setupParticles()
+    loop()
+  }
+})
+
+onUnmounted(() => {
+  if (animationFrameId !== null) {
+    cancelAnimationFrame(animationFrameId)
+  }
+})
 </script>
 
 <style lang="sass" scoped>
